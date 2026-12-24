@@ -1,0 +1,149 @@
+@import "tailwindcss";
+
+:root {
+  --forest: #0a2a1f;
+  --forest-deep: #061812;
+  --crimson: #a81c2c;
+  --crimson-bright: #d92638;
+  --gold: #d4af37;
+  --gold-soft: #f0d78c;
+  --midnight: #060f1e;
+  --midnight-soft: #0c1d38;
+  --snow: #f5f7fb;
+}
+
+@layer base {
+  html {
+    background-color: var(--midnight);
+    color: var(--snow);
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    overflow-x: hidden;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    overflow-x: hidden;
+    background:
+      radial-gradient(ellipse 80% 50% at 50% -10%, rgba(20, 62, 48, 0.45), transparent 60%),
+      radial-gradient(ellipse 60% 40% at 85% 20%, rgba(168, 28, 44, 0.14), transparent 55%),
+      linear-gradient(180deg, #060f1e 0%, #09172c 45%, #071420 100%);
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+  }
+}
+
+.glass {
+  background: rgba(12, 27, 50, 0.56);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(212, 175, 55, 0.2);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+}
+
+.glass-strong {
+  background: rgba(7, 17, 34, 0.82);
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+  border: 1px solid rgba(212, 175, 55, 0.28);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
+}
+
+.text-gold-gradient {
+  background: linear-gradient(135deg, #fff6d6 0%, #d4af37 48%, #f5df96 75%, #b88a1e 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.glow-gold {
+  text-shadow: 0 0 24px rgba(212, 175, 55, 0.45), 0 0 60px rgba(212, 175, 55, 0.2);
+}
+
+.glow-red {
+  text-shadow: 0 0 24px rgba(217, 38, 56, 0.45);
+}
+
+.btn-gold {
+  background: linear-gradient(135deg, #e5c663 0%, #c89d2b 100%);
+  color: #08121f;
+  font-weight: 600;
+  transition: transform 0.25s ease, box-shadow 0.25s ease, filter 0.25s ease;
+  box-shadow: 0 10px 30px rgba(212, 175, 55, 0.28);
+}
+
+.btn-gold:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.07);
+  box-shadow: 0 14px 36px rgba(212, 175, 55, 0.42);
+}
+
+.btn-crimson {
+  background: linear-gradient(135deg, #c92537 0%, #8e1522 100%);
+  color: #fff;
+  font-weight: 600;
+  transition: transform 0.25s ease, box-shadow 0.25s ease, filter 0.25s ease;
+  box-shadow: 0 10px 30px rgba(168, 28, 44, 0.35);
+}
+
+.btn-crimson:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.08);
+  box-shadow: 0 14px 36px rgba(217, 38, 56, 0.48);
+}
+
+.page-fade-enter-active,
+.page-fade-leave-active {
+  transition: opacity 0.35s ease, transform 0.35s ease;
+}
+
+.page-fade-enter-from {
+  opacity: 0;
+  transform: translateY(12px);
+}
+
+.page-fade-leave-to {
+  opacity: 0;
+  transform: translateY(-8px);
+}
+
+/* Animated string lights */
+@keyframes twinkle-bulb {
+  0%, 100% {
+    opacity: 0.45;
+    transform: scale(0.92);
+    filter: brightness(0.85);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.14);
+    filter: brightness(1.35);
+  }
+}
+
+.bulb-twinkle {
+  animation: twinkle-bulb var(--bulb-duration, 2s) ease-in-out var(--bulb-delay, 0s) infinite;
+}
+
+/* Floating gentle motion */
+@keyframes float-slow {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+}
+
+.animate-float-slow {
+  animation: float-slow 6s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bulb-twinkle,
+  .animate-float-slow {
+    animation: none !important;
+  }
+  * {
+    scroll-behavior: auto !important;
+  }
+}
